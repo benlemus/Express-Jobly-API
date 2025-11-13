@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://our.company.com/companySearchFilters.schema.json",
+  "title": "Company Search Filters",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 20
+    },
+    "minEmployees": {
+      "type": "string"
+    },
+    "maxEmployees": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false,
+  "required": []
+}

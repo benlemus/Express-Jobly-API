@@ -1,0 +1,20 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "http://our.company.com/jobSearchFilters.schema.json",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 50
+    },
+    "minSalary": {
+      "type": "string",
+      "minimum": 1
+    },
+    "hasEquity": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}
