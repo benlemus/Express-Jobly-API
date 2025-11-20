@@ -34,7 +34,7 @@ router.post("/", ensureAdmin, async function (req, res, next) {
     }
 
     const company = await Company.create(req.body);
-    return res.status(201).json({ company });
+    return res.status(201).json(company);
   } catch (err) {
     return next(err);
   }
@@ -137,7 +137,7 @@ router.patch("/:handle", ensureAdmin, async function (req, res, next) {
     }
 
     const company = await Company.update(req.params.handle, req.body);
-    return res.json({ company });
+    return res.json(company);
   } catch (err) {
     return next(err);
   }

@@ -26,7 +26,7 @@ describe("POST /jobs", function () {
   const newJob = {
     title: "New Job",
     salary: 150000,
-    equity: 0,
+    equity: "0",
     company_handle: "c1",
   };
 
@@ -38,13 +38,11 @@ describe("POST /jobs", function () {
       .set("authorization", `Bearer ${u1Token}`);
     expect(resp.statusCode).toEqual(201);
     expect(resp.body).toEqual({
-      job: {
-        id: expect.any(Number),
-        title: "New Job",
-        salary: 150000,
-        equity: "0",
-        company_handle: "c1",
-      },
+      id: expect.any(Number),
+      title: "New Job",
+      salary: 150000,
+      equity: "0",
+      company_handle: "c1",
     });
   });
 
@@ -166,13 +164,11 @@ describe("GET /jobs/:id", function () {
   test("works for anon", async function () {
     const resp = await request(app).get(`/jobs/${job1().id}`);
     expect(resp.body).toEqual({
-      job: {
-        id: job1().id,
-        title: "job1",
-        salary: 100000,
-        equity: "0",
-        company_handle: "c1",
-      },
+      id: job1().id,
+      title: "job1",
+      salary: 100000,
+      equity: "0",
+      company_handle: "c1",
     });
   });
 
@@ -194,13 +190,11 @@ describe("PATCH /jobs/:id", function () {
       })
       .set("authorization", `Bearer ${u1Token}`);
     expect(resp.body).toEqual({
-      job: {
-        id: job1().id,
-        title: "job1",
-        salary: 300000,
-        equity: "0",
-        company_handle: "c1",
-      },
+      id: job1().id,
+      title: "job1",
+      salary: 300000,
+      equity: "0",
+      company_handle: "c1",
     });
   });
 

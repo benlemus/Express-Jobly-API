@@ -31,6 +31,16 @@ class Job {
         `Duplicate company: ${title} at ${company_handle}`
       );
 
+    const checkCompanyHandle = await db.query(
+      `SELECT handle
+        FROM companies
+        WHERE handle = $1`,
+      [company_handle]
+    );
+
+    if (!checkCompanyHandle.rows[0])
+      throw new BadRequestError(`Company Handle Not Valid: ${company_handle}`);
+
     const result = await db.query(
       `INSERT INTO jobs
            (title, salary, equity, company_handle)

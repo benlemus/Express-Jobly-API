@@ -13,7 +13,7 @@
       "minimum": 1
     },
     "equity": {
-      "type": "integer",
+      "type": "string",
       "minimum": 0,
       "maximum": 1
     },

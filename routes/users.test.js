@@ -26,14 +26,13 @@ afterAll(commonAfterAll);
 describe("POST /users", function () {
   const token = createToken({ username: "admin", isAdmin: true });
   const wrongToken = createToken({ username: "admin", isAdmin: false });
-  test("works for users: create non-admin", async function () {
+  test("works for admins: create non-admin", async function () {
     const resp = await request(app)
       .post("/users")
       .send({
         username: "u-new",
         firstName: "First-new",
         lastName: "Last-newL",
-        password: "password-new",
         email: "new@email.com",
         isAdmin: false,
       })
@@ -48,6 +47,7 @@ describe("POST /users", function () {
         isAdmin: false,
       },
       token: expect.any(String),
+      oneUsePassword: expect.any(String),
     });
   });
 
@@ -58,7 +58,6 @@ describe("POST /users", function () {
         username: "u-new",
         firstName: "First-new",
         lastName: "Last-newL",
-        password: "password-new",
         email: "new@email.com",
         isAdmin: true,
       })
@@ -73,6 +72,7 @@ describe("POST /users", function () {
         isAdmin: true,
       },
       token: expect.any(String),
+      oneUsePassword: expect.any(String),
     });
   });
 
@@ -81,7 +81,6 @@ describe("POST /users", function () {
       username: "u-new",
       firstName: "First-new",
       lastName: "Last-newL",
-      password: "password-new",
       email: "new@email.com",
       isAdmin: true,
     });

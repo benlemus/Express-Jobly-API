@@ -14,8 +14,9 @@ const { BadRequestError } = require("../expressError");
 const User = require("../models/user");
 const Job = require("../models/job");
 const { createToken } = require("../helpers/tokens");
-const userNewSchema = require("../schemas/userNew.json");
+const userAdminNew = require("../schemas/userAdminNew.json");
 const userUpdateSchema = require("../schemas/userUpdate.json");
+const generator = require("generate-password");
 
 const router = express.Router();
 
@@ -33,15 +34,37 @@ const router = express.Router();
 
 router.post("/", ensureAdmin, async function (req, res, next) {
   try {
-    const validator = jsonschema.validate(req.body, userNewSchema);
+    const validator = jsonschema.validate(req.body, userAdminNew);
     if (!validator.valid) {
       const errs = validator.errors.map((e) => e.stack);
       throw new BadRequestError(errs);
     }
 
-    const user = await User.register(req.body);
+    // generates a random password
+    const password = generator.generate({
+      length: 12,
+      numbers: true,
+      symbols: true,
+      uppercase: true,
+      lowercase: true,
+      excludeSimilarCharacters: false,
+      strict: true,
+    });
+
+    const { username, firstName, lastName, email, isAdmin } = req.body;
+
+    const data = {
+      username,
+      password,
+      firstName,
+      lastName,
+      email,
+      isAdmin,
+    };
+
+    const user = await User.register(data);
     const token = createToken(user);
-    return res.status(201).json({ user, token });
+    return res.status(201).json({ user, token, oneUsePassword: password });
   } catch (err) {
     return next(err);
   }

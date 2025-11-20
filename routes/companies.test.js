@@ -37,9 +37,7 @@ describe("POST /companies", function () {
       .send(newCompany)
       .set("authorization", `Bearer ${u1Token}`);
     expect(resp.statusCode).toEqual(201);
-    expect(resp.body).toEqual({
-      company: newCompany,
-    });
+    expect(resp.body).toEqual(newCompany);
   });
 
   test("bad request with missing data", async function () {
@@ -238,13 +236,11 @@ describe("PATCH /companies/:handle", function () {
       })
       .set("authorization", `Bearer ${u1Token}`);
     expect(resp.body).toEqual({
-      company: {
-        handle: "c1",
-        name: "C1-new",
-        description: "Desc1",
-        numEmployees: 1,
-        logoUrl: "http://c1.img",
-      },
+      handle: "c1",
+      name: "C1-new",
+      description: "Desc1",
+      numEmployees: 1,
+      logoUrl: "http://c1.img",
     });
   });
 

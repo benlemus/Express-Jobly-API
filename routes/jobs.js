@@ -33,7 +33,7 @@ router.post("/", ensureAdmin, async function (req, res, next) {
     }
 
     const job = await Job.create(req.body);
-    return res.status(201).json({ job });
+    return res.status(201).json(job);
   } catch (err) {
     return next(err);
   }
@@ -87,7 +87,7 @@ router.get("/", async function (req, res, next) {
 router.get("/:id", async function (req, res, next) {
   try {
     const job = await Job.get(req.params.id);
-    return res.json({ job });
+    return res.json(job);
   } catch (err) {
     return next(err);
   }
@@ -113,7 +113,7 @@ router.patch("/:id", ensureAdmin, async function (req, res, next) {
     }
 
     const job = await Job.update(req.params.id, req.body);
-    return res.json({ job });
+    return res.json(job);
   } catch (err) {
     return next(err);
   }
